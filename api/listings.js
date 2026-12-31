@@ -219,7 +219,7 @@ export default async function handler(req, res) {
       };
     }
 
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400');
     return res.status(200).json(cache.data);
   } catch (err) {
     console.error('Error building listings:', err);
